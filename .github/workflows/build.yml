@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip
         run: unzip -q ./*.zip
+      - name: Fix setLang clash
+        run: grep -rl "setLang(" Senpai/app/src | xargs sed -i 's/setLang(/applyLang(/g'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
